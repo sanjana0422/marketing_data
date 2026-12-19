@@ -22,8 +22,9 @@ This project analyses customer profiles, spending patterns, and campaign respons
 ```bash
 
 streamlit run app.py
+'''
 
-### recomendations
+### Recomendations
 1.Target Premium with loyalty offers
 2.Retarget Mid with discounts
 3.Educate Basic with entry offers
