@@ -1,14 +1,49 @@
 -- DDL: Create Table
+use guvi;
 CREATE TABLE customers (
-  ID INT PRIMARY KEY,
-  Year_Birth INT,
-  Education VARCHAR(50),
-  Marital_Status VARCHAR(50),
-  Income FLOAT,
-  Country VARCHAR(50),
-  MntTotal FLOAT,
-  Response INT
+ID INT PRIMARY KEY,
+Year_Birth INT,
+Education VARCHAR(50),
+Marital_Status VARCHAR(50),
+Income DECIMAL(10,2),
+Kidhome INT,
+Teenhome INT,
+Dt_Customer VARCHAR(20),
+Recency INT,
+MntWines INT,
+MntFruits INT,
+MntMeatProducts INT,
+MntFishProducts INT,
+MntSweetProducts INT,
+MntGoldProds INT,
+NumDealsPurchases INT,
+NumWebPurchases INT,
+NumCatalogPurchases INT,
+NumStorePurchases INT,
+NumWebVisitsMonth INT,
+AcceptedCmp3 INT,
+AcceptedCmp4 INT,
+AcceptedCmp5 INT,
+AcceptedCmp1 INT,
+AcceptedCmp2 INT,
+Response INT,
+Complain INT,
+Country VARCHAR(50),
+Age INT,
+Total_Spend DECIMAL(10,2),
+Total_Purchases INT,
+Children INT,
+Customer_Tenure_Days INT,
+Income_Band VARCHAR(50),
+Age_Band VARCHAR(50),
+Is_High_Income INT,
+Is_Young INT,
+Is_Campaign_Responder INT,
+Is_High_Web_Engagement INT,
+Is_Family INT,
+Is_High_Spender INT
 );
+
 ALTER TABLE customers ADD Segment VARCHAR(50);
 SET SQL_SAFE_UPDATES = 0;
 
