@@ -20,8 +20,16 @@ This project analyses customer profiles, spending patterns, and campaign respons
 3. Run all cells: Runtime > Run all.
 ### How to Run Dashboard
 ```bash
-pip install -r requirements.txt
+
 streamlit run app.py
+
+### recomendations
+1.Target Premium with loyalty offers
+2.Retarget Mid with discounts
+3.Educate Basic with entry offers
+4.Focus campaign on Spain + PhD
+5.Personalize offers for Age 41-50
+6.Improve web visits to increase response
 
 
 
