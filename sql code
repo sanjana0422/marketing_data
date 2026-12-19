@@ -9,30 +9,71 @@ CREATE TABLE customers (
   MntTotal FLOAT,
   Response INT
 );
+ALTER TABLE customers ADD Segment VARCHAR(50);
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE customers
+SET Segment = CASE
+  WHEN Income > 80000 AND Total_Spend > 1000 THEN 'Premium'
+  WHEN Income > 50000 AND Total_Spend > 500 THEN 'Mid-Value'
+  WHEN Total_Spend > 200 THEN 'Budget'
+  ELSE 'Low Engagement'
+END;
+SELECT Segment, COUNT(*) FROM customers GROUP BY Segment;
 
 -- DML: Load Data (example, load from CSV in MySQL)
 -- LOAD DATA INFILE 'data.csv' INTO TABLE customers
 -- FIELDS TERMINATED BY ',' IGNORE 1 ROWS;
+USE guvi;
 
--- Analytical Query 1: Response by Education
-SELECT Education, AVG(Response)*100 AS response_rate
+-- Q1: KPIs
+SELECT COUNT(*) AS Total_Customers,
+ROUND(AVG(Response)*100,2) AS Response_Rate,
+ROUND(AVG(MntTotal),2) AS Avg_Spend
+FROM customers;
+
+-- Q2: Response by Education
+SELECT Education, COUNT(*) AS customers,
+ROUND(AVG(Response)*100,2) AS response_rate,
+ROUND(AVG(MntTotal),2) AS avg_spend
 FROM customers GROUP BY Education;
 
--- Analytical Query 2: Response by Country
-SELECT Country, AVG(Response)*100 AS response_rate
+-- Q3: Response by Country
+SELECT Country, COUNT(*) AS customers,
+ROUND(AVG(Response)*100,2) AS response_rate,
+ROUND(AVG(MntTotal),2) AS avg_spend
 FROM customers GROUP BY Country;
 
--- Analytical Query 3: Avg Spend by Age Band
+-- Q4: Avg Spend by Age Band
 SELECT
- CASE WHEN (2026-Year_Birth)<30 THEN 'Young <30'
-      WHEN (2026-Year_Birth)<45 THEN 'Middle 30-45'
-      WHEN (2026-Year_Birth)<60 THEN 'Mature 45-60'
-      ELSE 'Senior 60+' END AS AgeBand,
- AVG(MntTotal) AS avg_spend
+CASE WHEN (2026-Year_Birth)<30 THEN 'Young <30'
+     WHEN (2026-Year_Birth)<45 THEN 'Middle 30-45'
+     WHEN (2026-Year_Birth)<60 THEN 'Mature 45-60'
+     ELSE 'Senior 60+' END AS AgeBand,
+COUNT(*) AS customers,
+ROUND(AVG(MntTotal),2) AS avg_spend,
+ROUND(AVG(Response)*100,2) AS response_rate
 FROM customers GROUP BY AgeBand;
 
--- View for Dashboard
+-- Q5: By Marital Status
+SELECT Marital_Status, COUNT(*) AS customers,
+ROUND(AVG(Response)*100,2) AS response_rate,
+ROUND(AVG(MntTotal),2) AS avg_spend
+FROM customers GROUP BY Marital_Status;
+
+-- Q6: Value Segment
+SELECT
+CASE WHEN MntTotal > 1000 THEN 'High Spender'
+     WHEN MntTotal >= 500 THEN 'Medium Spender'
+     ELSE 'Low Spender' END AS Value_Segment,
+COUNT(*) AS customers,
+ROUND(AVG(MntTotal),2) AS avg_spend,
+ROUND(AVG(Response)*100,2) AS response_rate
+FROM customers GROUP BY Value_Segment;
+
+-- Q7: View for Dashboard
 CREATE VIEW vw_segment_summary AS
 SELECT Education, COUNT(*) AS customers,
-AVG(MntTotal) AS avg_spend, AVG(Response) AS response_rate
+ROUND(AVG(MntTotal),2) AS avg_spend,
+ROUND(AVG(Response)*100,2) AS response_rate
 FROM customers GROUP BY Education;
